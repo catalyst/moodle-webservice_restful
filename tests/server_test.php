@@ -28,8 +28,7 @@ require_once($CFG->dirroot . '/webservice/restful/locallib.php');
  * @copyright  Matt Porritt <mattp@catalyst-au.net>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class server_test extends \advanced_testcase {
-
+final class server_test extends \advanced_testcase {
     /**
      * Test get header method extracts HTTP headers.
      *

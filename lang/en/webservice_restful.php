@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Strings for component 'webservice_restful', language 'en'
  *
@@ -32,6 +31,6 @@ $string['notypeheader'] = 'No Content Type header found in request sent to Moodl
 $string['nowsfunction'] = 'No webservice function found in URL sent to Moodle';
 $string['pluginname'] = 'RESTful protocol';
 $string['privacy:metadata'] = 'The RESTful protocol plugin does not store any personal data.';
+$string['restful:use'] = 'Use RESTful protocol';
 $string['supportdefaultacceptheader'] = 'Support default Accept header';
 $string['supportdefaultacceptheaderdesc'] = 'If enabled, the RESTful protocol will support the default Accept header if it is not present in the request.';
-$string['restful:use'] = 'Use RESTful protocol';
