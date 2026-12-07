@@ -30,12 +30,18 @@ if ($hassiteconfig) {
     $settings = new admin_settingpage('webservice_restful', get_string('pluginname', 'webservice_restful'));
 
     // Support default Accept header.
-    $settings->add(new admin_setting_configcheckbox('webservice_restful/supportdefaultacceptheader',
+    $settings->add(new admin_setting_configcheckbox(
+        'webservice_restful/supportdefaultacceptheader',
         get_string('supportdefaultacceptheader', 'webservice_restful'),
-        get_string('supportdefaultacceptheaderdesc', 'webservice_restful'), 0));
+        get_string('supportdefaultacceptheaderdesc', 'webservice_restful'),
+        0
+    ));
 
     // Default Accept header.
-    $settings->add(new admin_setting_configtext('webservice_restful/defaultacceptheader',
+    $settings->add(new admin_setting_configtext(
+        'webservice_restful/defaultacceptheader',
         get_string('defaultacceptheader', 'webservice_restful'),
-        get_string('defaultacceptheaderdesc', 'webservice_restful'), 'json'));
+        get_string('defaultacceptheaderdesc', 'webservice_restful'),
+        'json'
+    ));
 }

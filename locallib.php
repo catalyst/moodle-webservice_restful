@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * RESTful web service implementation classes and methods.
  *
@@ -38,7 +37,6 @@ require_once("$CFG->dirroot/webservice/lib.php");
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class webservice_restful_server extends webservice_base_server {
-
     /** @var string return method ('xml' or 'json') */
     protected $responseformat;
 
@@ -91,7 +89,7 @@ class webservice_restful_server extends webservice_base_server {
      * @param array $headers Optional array of headers, to assist with testing.
      * @return array $headers HTTP headers.
      */
-    private function get_headers($headers=null) {
+    private function get_headers($headers = null) {
         $returnheaders = [];
 
         if (!$headers) {
@@ -142,7 +140,7 @@ class webservice_restful_server extends webservice_base_server {
      * @param array $getvars Optional get variables, used for testing.
      * @return string $wsfunction The webservice function to call.
      */
-    private function get_wsfunction($getvars=null) {
+    private function get_wsfunction($getvars = null) {
         $wsfunction = '';
 
         // Testing has found that there is varying methods across webservers,
@@ -219,7 +217,7 @@ class webservice_restful_server extends webservice_base_server {
      * @param array $content the content to parse.
      * @return mixed $input The parameters to use with the webservice.
      */
-    private function get_parameters($content='') {
+    private function get_parameters($content = '') {
         if (!$content) {
             $content = file_get_contents('php://input');
         }
@@ -333,8 +331,7 @@ class webservice_restful_server extends webservice_base_server {
 
         // Do additional setup stuff.
         $settings = external_settings::get_instance();
-        if (method_exists($settings , 'get_lang')) {
-
+        if (method_exists($settings, 'get_lang')) {
             $sessionlang = $settings->get_lang();
             if (!empty($sessionlang)) {
                 $SESSION->lang = $sessionlang;
@@ -387,10 +384,10 @@ class webservice_restful_server extends webservice_base_server {
             if ($this->responseformat == 'json') {
                 $response = json_encode($validatedvalues);
             } else {
-                $response = '<?xml version="1.0" encoding="UTF-8" ?>'."\n";
-                $response .= '<RESPONSE>'."\n";
+                $response = '<?xml version="1.0" encoding="UTF-8" ?>' . "\n";
+                $response .= '<RESPONSE>' . "\n";
                 $response .= self::xmlize_result($validatedvalues, $this->function->returns_desc);
-                $response .= '</RESPONSE>'."\n";
+                $response .= '</RESPONSE>' . "\n";
             }
         }
 
@@ -407,7 +404,7 @@ class webservice_restful_server extends webservice_base_server {
      * @param exception $ex the exception that we are sending.
      * @param integer $code The HTTP response code to return.
      */
-    protected function send_error($ex=null, $code=400) {
+    protected function send_error($ex = null, $code = 400) {
         // Sniffing for unit tests running alwasys feels like a hack.
         // We need to do this otherwise it will conflict with the headers
         // sent by PHPUNIT.
@@ -425,7 +422,7 @@ class webservice_restful_server extends webservice_base_server {
      */
     protected function generate_error($ex) {
         if ($this->responseformat != 'xml') {
-            $errorobject = new stdClass;
+            $errorobject = new stdClass();
             $errorobject->exception = get_class($ex);
             if (isset($ex->errorcode)) {
                 $errorobject->errorcode = $ex->errorcode;
@@ -436,15 +433,15 @@ class webservice_restful_server extends webservice_base_server {
             }
             $error = json_encode($errorobject);
         } else {
-            $error = '<?xml version="1.0" encoding="UTF-8" ?>'."\n";
-            $error .= '<EXCEPTION class="'.get_class($ex).'">'."\n";
+            $error = '<?xml version="1.0" encoding="UTF-8" ?>' . "\n";
+            $error .= '<EXCEPTION class="' . get_class($ex) . '">' . "\n";
             $error .= '<ERRORCODE>' . htmlspecialchars($ex->errorcode, ENT_COMPAT, 'UTF-8')
                     . '</ERRORCODE>' . "\n";
-            $error .= '<MESSAGE>'.htmlspecialchars($ex->getMessage(), ENT_COMPAT, 'UTF-8').'</MESSAGE>'."\n";
+            $error .= '<MESSAGE>' . htmlspecialchars($ex->getMessage(), ENT_COMPAT, 'UTF-8') . '</MESSAGE>' . "\n";
             if (debugging() && isset($ex->debuginfo)) {
-                $error .= '<DEBUGINFO>'.htmlspecialchars($ex->debuginfo, ENT_COMPAT, 'UTF-8').'</DEBUGINFO>'."\n";
+                $error .= '<DEBUGINFO>' . htmlspecialchars($ex->debuginfo, ENT_COMPAT, 'UTF-8') . '</DEBUGINFO>' . "\n";
             }
-            $error .= '</EXCEPTION>'."\n";
+            $error .= '</EXCEPTION>' . "\n";
         }
         return $error;
     }
@@ -454,16 +451,16 @@ class webservice_restful_server extends webservice_base_server {
      *
      * @param integer $code The HTTP response code to return.
      */
-    protected function send_headers($code=200) {
+    protected function send_headers($code = 200) {
         if ($this->responseformat == 'json') {
             header('Content-type: application/json');
         } else {
             header('Content-Type: application/xml; charset=utf-8');
             header('Content-Disposition: inline; filename="response.xml"');
         }
-        header('X-PHP-Response-Code: '.$code, true, $code);
+        header('X-PHP-Response-Code: ' . $code, true, $code);
         header('Cache-Control: private, must-revalidate, pre-check=0, post-check=0, max-age=0');
-        header('Expires: '. gmdate('D, d M Y H:i:s', 0) .' GMT');
+        header('Expires: ' . gmdate('D, d M Y H:i:s', 0) . ' GMT');
         header('Pragma: no-cache');
         header('Accept-Ranges: none');
         // Allow cross-origin requests only for Web Services.
@@ -481,35 +478,32 @@ class webservice_restful_server extends webservice_base_server {
     protected static function xmlize_result($returns, $desc) {
         if ($desc === null) {
             return '';
-
         } else if ($desc instanceof external_value) {
             if (is_bool($returns)) {
                 // We want 1/0 instead of true/false here.
                 $returns = (int)$returns;
             }
             if (is_null($returns)) {
-                return '<VALUE null="null"/>'."\n";
+                return '<VALUE null="null"/>' . "\n";
             } else {
-                return '<VALUE>'.htmlspecialchars($returns, ENT_COMPAT, 'UTF-8').'</VALUE>'."\n";
+                return '<VALUE>' . htmlspecialchars($returns, ENT_COMPAT, 'UTF-8') . '</VALUE>' . "\n";
             }
-
         } else if ($desc instanceof external_multiple_structure) {
-            $mult = '<MULTIPLE>'."\n";
+            $mult = '<MULTIPLE>' . "\n";
             if (!empty($returns)) {
                 foreach ($returns as $val) {
                     $mult .= self::xmlize_result($val, $desc->content);
                 }
             }
-            $mult .= '</MULTIPLE>'."\n";
+            $mult .= '</MULTIPLE>' . "\n";
             return $mult;
-
         } else if ($desc instanceof external_single_structure) {
-            $single = '<SINGLE>'."\n";
+            $single = '<SINGLE>' . "\n";
             foreach ($desc->keys as $key => $subdesc) {
                 $value = isset($returns[$key]) ? $returns[$key] : null;
-                $single .= '<KEY name="'.$key.'">'.self::xmlize_result($value, $subdesc).'</KEY>'."\n";
+                $single .= '<KEY name="' . $key . '">' . self::xmlize_result($value, $subdesc) . '</KEY>' . "\n";
             }
-            $single .= '</SINGLE>'."\n";
+            $single .= '</SINGLE>' . "\n";
             return $single;
         }
     }

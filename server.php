@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * RESTful web service entry point. The authentication is done via header tokens.
  *
@@ -34,12 +33,13 @@ require_once("$CFG->dirroot/webservice/restful/locallib.php");
 
 if (!webservice_protocol_is_enabled('restful')) {
     header("HTTP/1.0 403 Forbidden");
-    debugging('The server died because the web services or the REST protocol are not enable',
-        DEBUG_DEVELOPER);
+    debugging(
+        'The server died because the web services or the REST protocol are not enable',
+        DEBUG_DEVELOPER
+    );
     die;
 }
 
 $server = new webservice_restful_server(WEBSERVICE_AUTHMETHOD_PERMANENT_TOKEN);
 $server->run();
 die;
-
