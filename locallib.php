@@ -93,9 +93,11 @@ class webservice_restful_server extends webservice_base_server {
         $returnheaders = [];
 
         if (!$headers) {
-            if (function_exists('apache_request_headers')) {  // Apache websever.
+            if (function_exists('apache_request_headers')) {
+                // Apache web server.
                 $headers = $this->get_apache_headers();
-            } else {  // Nginx webserver.
+            } else {
+                // Nginx web server.
                 $headers = $_SERVER;
             }
         }
@@ -146,13 +148,17 @@ class webservice_restful_server extends webservice_base_server {
         // Testing has found that there is varying methods across webservers,
         // so we try a few ways.
 
-        if ($getvars) { // Check to see if we are passing hte function explictly.
+        if ($getvars) {
+            // Use the explicitly supplied function.
             $wsfunction = ltrim($getvars['file'], '/');
-        } else if (isset($_GET['file'])) { // Try get variables.
+        } else if (isset($_GET['file'])) {
+            // Try GET variables.
             $wsfunction = ltrim($_GET['file'], '/');
-        } else if (isset($_SERVER['PATH_INFO'])) { // Try path info from server super global.
+        } else if (isset($_SERVER['PATH_INFO'])) {
+            // Try path info from the server superglobal.
             $wsfunction = ltrim($_SERVER['PATH_INFO'], '/');
-        } else if (isset($_SERVER['REQUEST_URI'])) { // Try request URI from server super global.
+        } else if (isset($_SERVER['REQUEST_URI'])) {
+            // Try the request URI from the server superglobal.
             $wsfunction = substr($_SERVER['REQUEST_URI'], strrpos($_SERVER['REQUEST_URI'], '/') + 1);
         }
 
@@ -227,7 +233,8 @@ class webservice_restful_server extends webservice_base_server {
         } else if ($this->requestformat == 'xml') {
             $parametersxml = simplexml_load_string($content);
             $parameters = json_decode(json_encode($parametersxml), true); // Dirty XML to JSON to PHP array conversion.
-        } else {  // Data provided in as URL encoded.
+        } else {
+            // The data is URL-encoded.
             $parameters = $_POST;
         }
 
